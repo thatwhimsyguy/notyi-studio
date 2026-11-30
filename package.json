@@ -1,0 +1,29 @@
+{
+  "name": "notyi-studio",
+  "productName": "NOTYi Studio",
+  "version": "1.0.0",
+  "description": "NOTYi StoryLab desktop app",
+  "main": "main.js",
+  "author": "NOTYi Photographers",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "in.notyi.studio",
+    "productName": "NOTYi Studio",
+    "files": ["main.js", "config.json", "package.json", "build/icon.png"],
+    "icon": "build/icon.png",
+    "directories": { "output": "dist" },
+    "win": { "target": ["nsis", "zip"], "artifactName": "NOTYi-Studio-Setup-${version}.${ext}" },
+    "nsis": { "oneClick": true, "perMachine": false, "createDesktopShortcut": true },
+    "mac": { "target": ["dmg"], "category": "public.app-category.photography", "artifactName": "NOTYi-Studio-${version}-${arch}.${ext}", "identity": null },
+    "publish": null
+  }
+}
