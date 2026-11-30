@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-14]
+        os: [windows-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
         if: matrix.os == 'windows-latest'
         run: npx electron-builder --win --publish never
       - name: Build Mac (Intel + Apple Silicon)
-        if: matrix.os == 'macos-14'
+        if: matrix.os == 'macos-15-intel'
         run: npx electron-builder --mac --x64 --arm64 --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
